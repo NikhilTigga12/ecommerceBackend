@@ -10,3 +10,11 @@ class ProductCategorySerializer(serializers.ModelSerializer):
             "name",
             "description"
         ]
+
+
+
+class FeaturedProductsSerializer(serializers.ModelSerializer):
+
+    class Meta:
+          models = Product
+          fields = "__all__"

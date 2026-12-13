@@ -118,11 +118,20 @@ class UserProfile(models.Model):
     def __str__(self):
         return f"Profile of {self.user.full_name}"
 
+
+
+class ProductCategoryTags(models.Model):
+     tagname = models.CharField(max_length =100, unique=True)
+     def __str__(self):
+         return self.name
+
+
 class ProductCategory(models.Model):
     name = models.CharField(
         max_length=100,
         unique=True
     )
+    tagnameis = models.ForeignKey(ProductCategoryTags, on_delete=models.SET_NULL , null=True, blank=True)
     description = models.TextField(
         blank=True,
         null=True
