@@ -174,3 +174,11 @@ class Product(models.Model):
 
     def __str__(self):
         return self.name
+
+
+class ProductImages(models.Model):
+    product_image = models.ImageField(upload_to="product_images/", null=True , blank=True)
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    

@@ -18,3 +18,10 @@ class FeaturedProductsSerializer(serializers.ModelSerializer):
     class Meta:
           models = Product
           fields = "__all__"
+
+class BestSellerProducts(serializers.ModelSerializer):
+
+     class Meta:
+          models = Product
+          fields = "__all__"
+          

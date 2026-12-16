@@ -59,5 +59,36 @@ class FeaturedProductAPI(APIView):
             "data":serializers.data,
         },status=status.HTTP_200_OK)
 
-    
-    
+
+class BestsellerProductAPI(APIView):
+    permission_classes= [IsAuthenticated]
+
+    def get(self,request):
+        bestsellerProduct = Product.objects.select_related(category__tagname = "bestseller").select_related("category")
+
+        serializers = BestSellerProducts(bestsellerProduct,many = True)
+
+        return Response({
+            "status":True,
+            "count":bestsellerProduct.count(),
+            "data":serializers.data,
+
+        },status=status.HTTP_200_OK)
+
+
+
+class ProductDetailsbyCategory(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def get(self,request, category_id):
+        productsDetails = Product.objects.select_related(category = category_id)
+
+        serializers = BestSellerProducts(productsDetails, many = True)
+
+        return Response({
+                    "status":True,
+                    "count":productsDetails.count(),
+                    "data":serializers.data,
+        
+                },status=status.HTTP_200_OK)
+
